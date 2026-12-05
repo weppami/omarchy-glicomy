@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -26,7 +27,7 @@ Item {
     readonly property var st: Model.stats(readings)
     readonly property var dist: Model.distribution(readings)
     readonly property string unitText: Model.unitLabel(unit)
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
     readonly property string rangeTitle: rangeKey === '7d' ? 'Last 7 days' : (rangeKey === '30d' ? 'Last 30 days' : 'All readings')
     readonly property string span: readings.length
         ? Model.formatDate(readings[0].at) + ' – ' + Model.formatDate(readings[readings.length - 1].at)
@@ -87,14 +88,14 @@ Item {
             Button {
                 text: 'Export PDF'
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 opacity: page.busy || !page.canExport ? 0.5 : 1
                 onClicked: if (!page.busy && page.canExport) page.exportRequested('pdf')
             }
             Button {
                 text: 'Export CSV'
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 opacity: page.busy || !page.canExport ? 0.5 : 1
                 onClicked: if (!page.busy && page.canExport) page.exportRequested('csv')
             }
@@ -132,13 +133,13 @@ Item {
                     Button {
                         text: 'Open'
                         bordered: true
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                         onClicked: page.openRequested(page.exportPath)
                     }
                     Button {
                         text: 'Open folder'
                         bordered: true
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                         onClicked: page.openFolderRequested(page.exportPath)
                     }
                 }
@@ -149,7 +150,7 @@ Item {
             width: parent.width
             visible: !page.busy && page.exportError !== ''
             text: page.exportError
-            color: Color.urgent
+            color: Commons.Color.urgent
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
             maximumLineCount: 4

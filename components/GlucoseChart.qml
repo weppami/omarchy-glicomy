@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Glucose line chart on a Canvas, in the display unit: the shaded
 // before-meal target band, a thin line at the after-meal limit, a neutral
@@ -13,7 +14,7 @@ Canvas {
     property var points: []
     property var labels: []
     property var axis: ({ max: 300, step: 50, bandLow: 80, bandHigh: 130, afterMeal: 180 })
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property color bandColor: '#22c55e'
     property string fontFamily: Style.font.family
     property int fontSize: Style.font.caption

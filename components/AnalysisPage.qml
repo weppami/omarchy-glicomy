@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // Glucose chart, summary statistics and readings by range for the selected range.
@@ -24,7 +25,7 @@ Item {
     readonly property var st: Model.stats(filtered)
     readonly property var dist: Model.distribution(filtered)
     readonly property string unitText: Model.unitLabel(unit)
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
 
     // Keyboard scrolling (j / k, Up / Down, PageUp / PageDown).
     function scrollBy(dy) {
@@ -37,7 +38,7 @@ Item {
     component Stat: Column {
         property string label: ''
         property string value: ''
-        property color valueColor: Color.popups.text
+        property color valueColor: Commons.Color.popups.text
         PlainLabel { text: parent.label; color: page.muted; font.pixelSize: Style.font.caption }
         PlainLabel { text: parent.value; color: parent.valueColor; font.pixelSize: Style.font.heading; font.bold: true }
     }

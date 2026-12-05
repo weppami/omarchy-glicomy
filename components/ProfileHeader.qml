@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -17,7 +18,7 @@ Item {
     signal infoRequested()
     signal unitToggleRequested()
 
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
 
     implicitHeight: Math.max(avatar.height, nameColumn.implicitHeight)
 
@@ -28,7 +29,7 @@ Item {
         width: Style.space(40)
         height: width
         radius: width / 2
-        color: header.profile ? header.profile.color : Color.accent
+        color: header.profile ? header.profile.color : Commons.Color.accent
 
         Text {
             textFormat: Text.PlainText
@@ -54,7 +55,7 @@ Item {
             width: nameRow.implicitWidth + Style.space(10)
             height: nameRow.implicitHeight + Style.space(4)
             radius: Style.space(6)
-            color: nameArea.containsMouse || header.menuOpen ? Util.alpha(Color.popups.text, 0.08) : 'transparent'
+            color: nameArea.containsMouse || header.menuOpen ? Util.alpha(Commons.Color.popups.text, 0.08) : 'transparent'
 
             Row {
                 id: nameRow
@@ -98,7 +99,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         text: Model.unitLabel(header.unit)
         bordered: true
-        foreground: Color.popups.text
+        foreground: Commons.Color.popups.text
         tooltipText: 'Show ' + Model.unitLabel(Model.otherUnit(header.unit)) + ' (u)'
         onClicked: header.unitToggleRequested()
     }
@@ -109,7 +110,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         text: 'ⓘ'
         fontSize: Style.font.heading
-        foreground: Color.popups.text
+        foreground: Commons.Color.popups.text
         tooltipText: 'Glucose ranges and safety'
         onClicked: header.infoRequested()
     }

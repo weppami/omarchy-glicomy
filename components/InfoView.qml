@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -14,7 +15,7 @@ Item {
 
     signal closeRequested()
 
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
 
     // Keyboard scrolling (j / k, Up / Down, PageUp / PageDown).
     function scrollBy(dy) {
@@ -26,7 +27,7 @@ Item {
 
     component Warning: Rectangle {
         property alias text: warningLabel.text
-        property color tone: Color.urgent
+        property color tone: Commons.Color.urgent
         width: parent.width
         height: warningLabel.implicitHeight + Style.space(20)
         radius: Math.max(8, Style.cornerRadius)
@@ -73,7 +74,7 @@ Item {
                     anchors.right: parent.right
                     text: 'Done'
                     bordered: true
-                    foreground: Color.popups.text
+                    foreground: Commons.Color.popups.text
                     onClicked: info.closeRequested()
                 }
             }

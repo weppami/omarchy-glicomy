@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // Readings by range: one stacked bar (Very low .. Very high) and a legend
@@ -11,7 +12,7 @@ Column {
 
     property var items: []
     property string unit: 'mgdl'
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
     readonly property real labelWidth: Style.space(100)
     readonly property real rangeWidth: Style.space(90)
     // Percentages are rounded per category; scale so the bar fills the width.
@@ -27,7 +28,7 @@ Column {
         width: parent.width
         height: Style.space(14)
         radius: height / 2
-        color: Util.alpha(Color.popups.text, 0.08)
+        color: Util.alpha(Commons.Color.popups.text, 0.08)
         clip: true
 
         Row {

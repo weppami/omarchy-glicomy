@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // Six-segment colour bar (Very low .. Very high) with a marker over the
@@ -48,7 +49,7 @@ Item {
         x: bar.activeIndex * (bar.segmentWidth + bar.gap) + bar.segmentWidth / 2 - width / 2
         anchors.bottom: segments.top
         anchors.bottomMargin: Style.space(2)
-        property color fill: Color.popups.text
+        property color fill: Commons.Color.popups.text
         onFillChanged: requestPaint()
         onWidthChanged: requestPaint()
         onHeightChanged: requestPaint()
